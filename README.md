@@ -48,7 +48,9 @@ The experimental lab wrapper used the same cache calculations on one RTX 4070 Ti
 | Three 416p previews, previously encoded references | 12m 59s | 9m 57s | 23.3% |
 | One 10-second 720p delivery, archived control | 5h 42m 06s | 3h 39m 51s | 35.7% |
 
-The longer job used a 1280 × 736 generation trimmed and scaled to 720p. Full-pass times also varied between runs. Treat these numbers as observations on this hardware. The packaged wrapper has passed small CPU tests. A full GPU comparison of the packaged build is still pending.
+The longer job used a 1280 × 736 generation trimmed and scaled to 720p. Full-pass times also varied between runs. Treat these numbers as observations on this hardware. Background details and audio can change.
+
+**Packaged build check** · On the same GPU, the 0.1.0 node completed a short Ref2VA render with three reference images and a Blender motion guide. ComfyUI logged 15 full passes across 20 steps in standard mode. The 448 × 256 generation exported to 426 × 240 with 39 video frames and stereo audio. This single run checked functionality. The timing comparisons above come from the lab wrapper.
 
 ## Limits and removal
 
