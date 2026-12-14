@@ -1,0 +1,16 @@
+[project]
+name = "h3-liteca-preview"
+version = "0.1.0"
+description = "Preview caching for native MiniMax H3 Ref2VA in ComfyUI. Keep 20 sampler steps and choose 12, 15 or 17 full transformer passes."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/JonnyBeerain/ComfyUI-H3-LiteCa"
+"Bug Tracker" = "https://github.com/JonnyBeerain/ComfyUI-H3-LiteCa/issues"
+
+[tool.comfy]
+PublisherId = "jonnybeerain"
+DisplayName = "H3 LiteCa Preview"

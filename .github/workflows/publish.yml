@@ -1,0 +1,42 @@
+name: Publish to Comfy Registry
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Confirm the version in pyproject.toml, such as 0.1.0"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: comfy-registry-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check release metadata
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, tomllib
+          config = tomllib.loads(pathlib.Path("pyproject.toml").read_text())
+          project = config["project"]
+          if os.environ["VERSION"] != project["version"]:
+              raise SystemExit("Version mismatch")
+          expected = "https://github.com/" + os.environ["GITHUB_REPOSITORY"]
+          if project["urls"]["Repository"].lower() != expected.lower():
+              raise SystemExit("Update the repository URL in pyproject.toml first")
+          if not config["tool"]["comfy"]["PublisherId"]:
+              raise SystemExit("Set the Comfy Registry publisher ID first")
+          PY
+      - name: Publish confirmed version
+        uses: Comfy-Org/publish-node-action@d2366e7abb6ab16f3bb03e3520ae25c8cf749bc9
+        with:
+          skip_checkout: 'true'
+          personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
